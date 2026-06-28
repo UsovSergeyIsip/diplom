@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правила шахмат</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="logo.svg" alt="Logo" width="50" height="50">
+            <h1>Шахматный клуб</h1>
+        </div>
+        <div class="header-right">
+            <div class="theme-switch">
+                <button id="theme-light" class="theme-btn">☀️</button>
+                <button id="theme-dark" class="theme-btn">🌙</button>
+            </div>
+            <div id="authWidget"></div>
+        </div>
+    </div>
+    
+    <div class="layout">
+        <div class="sidebar">
+            <h3>Основы</h3>
+            <a href="index.html" class="menu-btn">Главная</a>
+            <a href="page0.html" class="menu-btn">Что такое шахматы</a>
+            <a href="page1.html" class="menu-btn active">Правила шахмат</a>
+            <h3>Тактики</h3>
+            <a href="page2.html" class="menu-btn">Вилка</a>
+            <a href="page3.html" class="menu-btn">Связка</a>
+            <a href="page4.html" class="menu-btn">Шпага</a>
+            <a href="page5.html" class="menu-btn">Рокировка</a>
+            <a href="page6.html" class="menu-btn">Проходная пешка</a>
+            <a href="page7.html" class="menu-btn">Цугцванг</a>
+            <a href="page8.html" class="menu-btn">Мат Легаля</a>
+            <a href="page9.html" class="menu-btn">Жертва ферзя</a>
+            <a href="page10.html" class="menu-btn">Эндшпиль</a>
+            <a href="page11.html" class="menu-btn">Отвлечение</a>
+            <a href="page12.html" class="menu-btn">Завлечение</a>
+            <a href="page13.html" class="menu-btn">Промежуточный ход</a>
+            <a href="page14.html" class="menu-btn">Ладейный эндшпиль</a>
+            <a href="page15.html" class="menu-btn">Мат двумя слонами</a>
+            <a href="page16.html" class="menu-btn">Мат слоном и конём</a>
+            <a href="page17.html" class="menu-btn">Вечный шах</a>
+            <a href="page18.html" class="menu-btn">Патовая ловушка</a>
+            <h3>Игра</h3>
+            <a href="game.html" class="menu-btn">Играть с ботом</a>
+            <a href="leaderboard.html" class="menu-btn">Таблица лидеров</a>
+            <a href="profile.html" class="menu-btn">Профиль</a>
+            <a href="login.html" class="menu-btn">Вход</a>
+            <a href="register.html" class="menu-btn">Регистрация</a>
+        </div>
+        
+        <div class="main-content">
+            <div class="content-card">
+                <h1>Правила шахмат</h1>
+                
+                <div class="rule-section">
+                    <h2>Цель игры</h2>
+                    <p>Цель шахматной партии - поставить мат королю соперника. Мат - это ситуация, когда король находится под шахом (атакой) и не может сделать ход, который бы его защитил.</p>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Фигуры и их ходы</h2>
+                    <div class="piece-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div class="piece-card" style="background: white; padding: 15px; border-radius: 10px; text-align: center;">
+                            <div class="piece-icon" style="font-size: 48px;">♙</div>
+                            <h4>Пешка</h4>
+                            <p>Ходит вперёд на 1 клетку. Первым ходом может прыгнуть на 2 клетки. Бьёт по диагонали. Дойдя до последней горизонтали, превращается в любую фигуру (кроме короля).</p>
+                        </div>
+                        <div class="piece-card" style="background: white; padding: 15px; border-radius: 10px; text-align: center;">
+                            <div class="piece-icon" style="font-size: 48px;">♘</div>
+                            <h4>Конь</h4>
+                            <p>Ходит буквой "Г" (2 клетки в одну сторону, 1 в другую). Может перепрыгивать через фигуры. Единственная фигура, которая может "перепрыгивать" другие.</p>
+                        </div>
+                        <div class="piece-card" style="background: white; padding: 15px; border-radius: 10px; text-align: center;">
+                            <div class="piece-icon" style="font-size: 48px;">♗</div>
+                            <h4>Слон</h4>
+                            <p>Ходит по диагонали на любое количество клеток. Каждый слон ходит только по клеткам своего цвета. В паре с другим слоном контролирует все поля доски.</p>
+                        </div>
+                        <div class="piece-card" style="background: white; padding: 15px; border-radius: 10px; text-align: center;">
+                            <div class="piece-icon" style="font-size: 48px;">♖</div>
+                            <h4>Ладья</h4>
+                            <p>Ходит по вертикали и горизонтали на любое количество клеток. Ценность - 5 пешек. Особенно сильна в открытых линиях и эндшпиле.</p>
+                        </div>
+                        <div class="piece-card" style="background: white; padding: 15px; border-radius: 10px; text-align: center;">
+                            <div class="piece-icon" style="font-size: 48px;">♕</div>
+                            <h4>Ферзь</h4>
+                            <p>Самая сильная фигура. Ходит как ладья + слон (по вертикали, горизонтали и диагонали). Ценность - 9 пешек.</p>
+                        </div>
+                        <div class="piece-card" style="background: white; padding: 15px; border-radius: 10px; text-align: center;">
+                            <div class="piece-icon" style="font-size: 48px;">♔</div>
+                            <h4>Король</h4>
+                            <p>Ходит на 1 клетку в любом направлении. Нельзя ходить под шах. Может рокироваться с ладьёй. В эндшпиле становится активной боевой фигурой.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Специальные ходы</h2>
+                    <ul>
+                        <li><strong>Рокировка:</strong> одновременный ход королём и ладьёй. Король передвигается на 2 клетки к ладье, ладья становится рядом. Условия: ни король, ни ладья не ходили; между ними нет фигур; король не под шахом и не проходит через битое поле.</li>
+                        <li><strong>Взятие на проходе:</strong> пешка может взять пешку соперника, если та прошла мимо её "битого" поля. Возможно только следующим ходом.</li>
+                        <li><strong>Превращение пешки:</strong> достигнув последней горизонтали, пешка превращается в любую фигуру (кроме короля). Чаще всего превращают в ферзя.</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Результаты партии</h2>
+                    <ul>
+                        <li><strong>Мат:</strong> король под шахом и нет ходов для защиты - победа атакующего.</li>
+                        <li><strong>Пат:</strong> у игрока нет ходов, но король не под шахом - ничья.</li>
+                        <li><strong>Ничья:</strong> также при троекратном повторении позиции, недостатке материала (король против короля, король+слон против короля и т.д.), правиле 50 ходов, соглашении игроков.</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Ценность фигур (в пешечном эквиваленте)</h2>
+                    <ul>
+                        <li>Пешка = 1</li>
+                        <li>Конь = 3</li>
+                        <li>Слон = 3 (в открытых позициях сильнее коня)</li>
+                        <li>Ладья = 5</li>
+                        <li>Ферзь = 9</li>
+                        <li>Король бесценен, но в эндшпиле его активность оценивается в 4 пешки</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        if (typeof updateAuthUI === 'function') updateAuthUI();
+    </script>
+</body>
+</html>

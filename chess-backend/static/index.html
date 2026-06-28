@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шахматный клуб - Главная</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero { text-align: center; padding: 40px 20px; background: linear-gradient(135deg, rgba(76,175,80,0.1) 0%, rgba(46,125,50,0.1) 100%); border-radius: 15px; margin-bottom: 30px; }
+        .hero h2 { color: var(--text-primary); font-size: 32px; margin-bottom: 15px; }
+        .hero p { color: var(--text-secondary); font-size: 18px; }
+        .quick-play { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); border-radius: 15px; padding: 25px; margin-bottom: 30px; text-align: center; color: white; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+        .quick-play:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+        .quick-play h3 { color: var(--accent-gold); font-size: 28px; margin-bottom: 10px; }
+        .quick-play p { font-size: 16px; margin-bottom: 15px; opacity: 0.9; }
+        .quick-play-btn { background: var(--accent-gold); color: #1a3c1a; border: none; padding: 12px 30px; border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer; transition: transform 0.2s; margin-top: 10px; }
+        .quick-play-btn:hover { transform: scale(1.05); }
+        .section-title { font-size: 24px; color: var(--accent-dark); margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 3px solid var(--accent-gold); display: inline-block; }
+        .all-tactics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .tactic-mini-card { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); border-radius: 10px; padding: 15px; color: white; text-decoration: none; transition: transform 0.3s; text-align: center; }
+        .tactic-mini-card:hover { transform: translateY(-3px); }
+        .tactic-mini-card h4 { color: var(--accent-gold); margin-bottom: 5px; font-size: 16px; }
+        .tactic-mini-card p { font-size: 12px; opacity: 0.8; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin: 30px 0; }
+        .feature-card { background: rgba(76,175,80,0.1); border-radius: 12px; padding: 25px; text-align: center; transition: transform 0.3s; }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-icon { font-size: 48px; margin-bottom: 15px; }
+        .feature-card h3 { color: var(--accent-dark); margin-bottom: 10px; }
+        .feature-card p { color: var(--text-secondary); }
+        .tactics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 20px; }
+        .tactic-card { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); border-radius: 12px; padding: 20px; color: white; text-decoration: none; transition: transform 0.3s; }
+        .tactic-card:hover { transform: translateY(-5px); }
+        .tactic-card h3 { color: var(--accent-gold); margin-bottom: 10px; }
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 24px; }
+            .quick-play h3 { font-size: 22px; }
+            .all-tactics-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="logo.svg" alt="Logo" width="50" height="50">
+            <h1>Шахматный клуб</h1>
+        </div>
+        <div class="header-right">
+            <div class="theme-switch">
+                <button id="theme-light" class="theme-btn">☀️</button>
+                <button id="theme-dark" class="theme-btn">🌙</button>
+            </div>
+            <div id="authWidget"></div>
+        </div>
+    </div>
+    
+    <div class="layout">
+        <div class="sidebar">
+            <h3>Основы</h3>
+            <a href="index.html" class="menu-btn active">Главная</a>
+            <a href="page0.html" class="menu-btn">Что такое шахматы</a>
+            <a href="page1.html" class="menu-btn">Правила шахмат</a>
+            <h3>Тактики</h3>
+            <a href="page2.html" class="menu-btn">Вилка</a>
+            <a href="page3.html" class="menu-btn">Связка</a>
+            <a href="page4.html" class="menu-btn">Шпага</a>
+            <a href="page5.html" class="menu-btn">Рокировка</a>
+            <a href="page6.html" class="menu-btn">Проходная пешка</a>
+            <a href="page7.html" class="menu-btn">Цугцванг</a>
+            <a href="page8.html" class="menu-btn">Мат Легаля</a>
+            <a href="page9.html" class="menu-btn">Жертва ферзя</a>
+            <a href="page10.html" class="menu-btn">Эндшпиль</a>
+            <a href="page11.html" class="menu-btn">Отвлечение</a>
+            <a href="page12.html" class="menu-btn">Завлечение</a>
+            <a href="page13.html" class="menu-btn">Промежуточный ход</a>
+            <a href="page14.html" class="menu-btn">Ладейный эндшпиль</a>
+            <a href="page15.html" class="menu-btn">Мат двумя слонами</a>
+            <a href="page16.html" class="menu-btn">Мат слоном и конём</a>
+            <a href="page17.html" class="menu-btn">Вечный шах</a>
+            <a href="page18.html" class="menu-btn">Патовая ловушка</a>
+            <h3>Игра</h3>
+            <a href="game.html" class="menu-btn">Играть с ботом</a>
+            <a href="leaderboard.html" class="menu-btn">Таблица лидеров</a>
+            <a href="profile.html" class="menu-btn">Профиль</a>
+            <a href="login.html" class="menu-btn">Вход</a>
+            <a href="register.html" class="menu-btn">Регистрация</a>
+        </div>
+        
+        <div class="main-content">
+            <div class="content-card">
+                <div class="hero">
+                    <h2>Добро пожаловать в Шахматный клуб</h2>
+                    <p>Изучайте шахматные тактики, играйте с ботом и повышайте своё мастерство</p>
+                </div>
+                
+                <div id="quickPlayBlock">
+                    <div class="quick-play" onclick="checkAuthAndRedirect()">
+                        <h3>🎮 Быстрая игра с ботом</h3>
+                        <p>Сыграйте партию прямо сейчас! Выберите сторону и уровень сложности</p>
+                        <button class="quick-play-btn">Начать игру →</button>
+                    </div>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>18 тактик</h3>
+                        <p>Подробное изучение основных шахматных тактик с примерами</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎮</div>
+                        <h3>Игра с ботом</h3>
+                        <p>Сразитесь с искусственным интеллектом с выбором сложности</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎥</div>
+                        <h3>Видеоуроки</h3>
+                        <p>Обучающие видео для каждой тактики</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">♟️</div>
+                        <h3>Интерактивные доски</h3>
+                        <p>Визуальная демонстрация ходов</p>
+                    </div>
+                </div>
+                
+                <h2 class="section-title">Все тактики</h2>
+                <div class="all-tactics-grid">
+                    <a href="page2.html" class="tactic-mini-card"><h4>⚡ Вилка</h4><p>Атака двух фигур одновременно</p></a>
+                    <a href="page3.html" class="tactic-mini-card"><h4>🎯 Связка</h4><p>Фигура не может уйти из-за более ценной</p></a>
+                    <a href="page4.html" class="tactic-mini-card"><h4>🔪 Шпага</h4><p>Атака ценной фигуры с последующим взятием</p></a>
+                    <a href="page5.html" class="tactic-mini-card"><h4>🏰 Рокировка</h4><p>Защита короля и активация ладьи</p></a>
+                    <a href="page6.html" class="tactic-mini-card"><h4>♟️ Проходная пешка</h4><p>Пешка без препятствий на пути</p></a>
+                    <a href="page7.html" class="tactic-mini-card"><h4>🔄 Цугцванг</h4><p>Любой ход ухудшает позицию</p></a>
+                    <a href="page8.html" class="tactic-mini-card"><h4>💀 Мат Легаля</h4><p>Классическая комбинация с жертвой ферзя</p></a>
+                    <a href="page9.html" class="tactic-mini-card"><h4>🎭 Жертва ферзя</h4><p>Отказ от ферзя ради мата</p></a>
+                    <a href="page10.html" class="tactic-mini-card"><h4>🏆 Эндшпиль</h4><p>Заключительная стадия партии</p></a>
+                    <a href="page11.html" class="tactic-mini-card"><h4>🎯 Отвлечение</h4><p>Вынуждение фигуры покинуть защиту</p></a>
+                    <a href="page12.html" class="tactic-mini-card"><h4>🎣 Завлечение</h4><p>Заманивание фигуры на опасное поле</p></a>
+                    <a href="page13.html" class="tactic-mini-card"><h4>⚡ Промежуточный ход</h4><p>Неожиданный ход в обмене</p></a>
+                    <a href="page14.html" class="tactic-mini-card"><h4>♜ Ладейный эндшпиль</h4><p>Самый частый тип эндшпиля</p></a>
+                    <a href="page15.html" class="tactic-mini-card"><h4>♗♗ Мат двумя слонами</h4><p>Технический эндшпиль</p></a>
+                    <a href="page16.html" class="tactic-mini-card"><h4>♗♞ Мат слоном и конём</h4><p>Сложнейший эндшпиль</p></a>
+                    <a href="page17.html" class="tactic-mini-card"><h4>♾️ Вечный шах</h4><p>Спасательный приём в проигрышной позиции</p></a>
+                    <a href="page18.html" class="tactic-mini-card"><h4>⚠️ Патовая ловушка</h4><p>Создание пата из проигрышной позиции</p></a>
+                </div>
+                
+                <h2 class="section-title">⭐ Популярные тактики</h2>
+                <div class="tactics-grid">
+                    <a href="page2.html" class="tactic-card"><h3>Вилка</h3><p>Атака двух фигур одновременно одной фигурой</p></a>
+                    <a href="page3.html" class="tactic-card"><h3>Связка</h3><p>Фигура не может уйти из-за более ценной за ней</p></a>
+                    <a href="page4.html" class="tactic-card"><h3>Шпага</h3><p>Атака ценной фигуры с последующим взятием менее ценной</p></a>
+                    <a href="page8.html" class="tactic-card"><h3>Мат Легаля</h3><p>Классическая комбинация с жертвой ферзя</p></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function checkAuthAndRedirect() {
+            if (typeof isAuthenticated !== 'undefined' && isAuthenticated()) {
+                window.location.href = 'game.html';
+            } else {
+                window.location.href = 'login.html';
+            }
+        }
+        
+        if (typeof updateAuthUI === 'function') updateAuthUI();
+    </script>
+</body>
+</html>

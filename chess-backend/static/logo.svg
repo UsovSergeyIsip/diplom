@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Шахматная доска 4x4 -->
+  <g transform="translate(18,18)">
+    <rect x="0" y="0" width="16" height="16" fill="#f0d9b5"/>
+    <rect x="16" y="0" width="16" height="16" fill="#b58863"/>
+    <rect x="32" y="0" width="16" height="16" fill="#f0d9b5"/>
+    <rect x="48" y="0" width="16" height="16" fill="#b58863"/>
+    
+    <rect x="0" y="16" width="16" height="16" fill="#b58863"/>
+    <rect x="16" y="16" width="16" height="16" fill="#f0d9b5"/>
+    <rect x="32" y="16" width="16" height="16" fill="#b58863"/>
+    <rect x="48" y="16" width="16" height="16" fill="#f0d9b5"/>
+    
+    <rect x="0" y="32" width="16" height="16" fill="#f0d9b5"/>
+    <rect x="16" y="32" width="16" height="16" fill="#b58863"/>
+    <rect x="32" y="32" width="16" height="16" fill="#f0d9b5"/>
+    <rect x="48" y="32" width="16" height="16" fill="#b58863"/>
+    
+    <rect x="0" y="48" width="16" height="16" fill="#b58863"/>
+    <rect x="16" y="48" width="16" height="16" fill="#f0d9b5"/>
+    <rect x="32" y="48" width="16" height="16" fill="#b58863"/>
+    <rect x="48" y="48" width="16" height="16" fill="#f0d9b5"/>
+  </g>
+</svg>

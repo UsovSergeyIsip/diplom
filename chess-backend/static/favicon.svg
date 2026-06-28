@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Зелёный фон -->
+  <rect width="100" height="100" rx="20" fill="#2e7d32"/>
+  
+  <!-- Шахматная доска 8x8 стилизованная -->
+  <g transform="translate(18,18)">
+    <!-- Светлые клетки -->
+    <rect x="0" y="0" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="16" y="0" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="32" y="0" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="48" y="0" width="8" height="8" fill="#f0d9b5"/>
+    
+    <rect x="8" y="8" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="24" y="8" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="40" y="8" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="56" y="8" width="8" height="8" fill="#f0d9b5"/>
+    
+    <rect x="0" y="16" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="16" y="16" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="32" y="16" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="48" y="16" width="8" height="8" fill="#f0d9b5"/>
+    
+    <rect x="8" y="24" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="24" y="24" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="40" y="24" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="56" y="24" width="8" height="8" fill="#f0d9b5"/>
+    
+    <rect x="0" y="32" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="16" y="32" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="32" y="32" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="48" y="32" width="8" height="8" fill="#f0d9b5"/>
+    
+    <rect x="8" y="40" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="24" y="40" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="40" y="40" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="56" y="40" width="8" height="8" fill="#f0d9b5"/>
+    
+    <rect x="0" y="48" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="16" y="48" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="32" y="48" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="48" y="48" width="8" height="8" fill="#f0d9b5"/>
+    
+    <rect x="8" y="56" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="24" y="56" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="40" y="56" width="8" height="8" fill="#f0d9b5"/>
+    <rect x="56" y="56" width="8" height="8" fill="#f0d9b5"/>
+  </g>
+  
+  <!-- Золотая рамка -->
+  <rect x="15" y="15" width="70" height="70" fill="none" stroke="#ffd700" stroke-width="2" rx="4"/>
+</svg>

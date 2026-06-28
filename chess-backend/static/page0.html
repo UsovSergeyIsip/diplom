@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Что такое шахматы - Научный подход</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-number { font-size: 2.5em; font-weight: bold; color: var(--accent-gold); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="logo.svg" alt="Logo" width="50" height="50">
+            <h1>Шахматный клуб</h1>
+        </div>
+        <div class="header-right">
+            <div class="theme-switch">
+                <button id="theme-light" class="theme-btn">☀️</button>
+                <button id="theme-dark" class="theme-btn">🌙</button>
+            </div>
+            <div id="authWidget"></div>
+        </div>
+    </div>
+    
+    <div class="layout">
+        <div class="sidebar">
+            <h3>Основы</h3>
+            <a href="index.html" class="menu-btn">Главная</a>
+            <a href="page0.html" class="menu-btn active">Что такое шахматы</a>
+            <a href="page1.html" class="menu-btn">Правила шахмат</a>
+            <h3>Тактики</h3>
+            <a href="page2.html" class="menu-btn">Вилка</a>
+            <a href="page3.html" class="menu-btn">Связка</a>
+            <a href="page4.html" class="menu-btn">Шпага</a>
+            <a href="page5.html" class="menu-btn">Рокировка</a>
+            <a href="page6.html" class="menu-btn">Проходная пешка</a>
+            <a href="page7.html" class="menu-btn">Цугцванг</a>
+            <a href="page8.html" class="menu-btn">Мат Легаля</a>
+            <a href="page9.html" class="menu-btn">Жертва ферзя</a>
+            <a href="page10.html" class="menu-btn">Эндшпиль</a>
+            <a href="page11.html" class="menu-btn">Отвлечение</a>
+            <a href="page12.html" class="menu-btn">Завлечение</a>
+            <a href="page13.html" class="menu-btn">Промежуточный ход</a>
+            <a href="page14.html" class="menu-btn">Ладейный эндшпиль</a>
+            <a href="page15.html" class="menu-btn">Мат двумя слонами</a>
+            <a href="page16.html" class="menu-btn">Мат слоном и конём</a>
+            <a href="page17.html" class="menu-btn">Вечный шах</a>
+            <a href="page18.html" class="menu-btn">Патовая ловушка</a>
+            <h3>Игра</h3>
+            <a href="game.html" class="menu-btn">Играть с ботом</a>
+            <a href="leaderboard.html" class="menu-btn">Таблица лидеров</a>
+            <a href="profile.html" class="menu-btn">Профиль</a>
+            <a href="login.html" class="menu-btn">Вход</a>
+            <a href="register.html" class="menu-btn">Регистрация</a>
+        </div>
+        
+        <div class="main-content">
+            <div class="content-card">
+                <h1>Что такое шахматы?</h1>
+                
+                <div class="rule-section">
+                    <h2>Определение</h2>
+                    <p>Шахматы - это стратегическая настольная игра на 64-клеточной доске, сочетающая в себе элементы спорта, науки и искусства. Игра симулирует военное противостояние двух армий, каждая из которых состоит из 16 фигур с различными возможностями перемещения.</p>
+                    <p>С научной точки зрения, шахматы относятся к классу игр с полной информацией (perfect information games), где оба игрока видят всё состояние игры, и детерминированных игр (deterministic games), где случайность отсутствует. Теоретически, шахматы могут быть решены, но практическая сложность делает это невозможным с текущими вычислительными ресурсами.</p>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Историческая эволюция</h2>
+                    <p><strong>Происхождение (VI век н.э.):</strong> Шахматы возникли в Индии под названием "чатуранга".</p>
+                    <p><strong>Персидский период:</strong> Игра распространилась в Персидскую империю, где получила название "шахматы".</p>
+                    <p><strong>Европейская трансформация (XV век):</strong> В эпоху Возрождения произошли кардинальные изменения - ферзь приобрёл современную мощь, появилась рокировка.</p>
+                    <p><strong>Современность:</strong> В 1997 году компьютер Deep Blue победил Гарри Каспарова, что стало переломным моментом в истории искусственного интеллекта.</p>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Когнитивная наука и шахматы</h2>
+                    <p>Шахматы являются модельной задачей для изучения человеческого мышления. Исследования показывают:</p>
+                    <ul>
+                        <li><strong>Рабочая память:</strong> Гроссмейстеры удерживают до 100 000 паттернов.</li>
+                        <li><strong>Эвристическое мышление:</strong> Анализируют 3-5 вариантов вместо всех возможных.</li>
+                        <li><strong>Нейропластичность:</strong> Игра увеличивает плотность серого вещества в мозге.</li>
+                        <li><strong>Паттерн-рекогниция:</strong> Профессионалы видят позицию как целостные структуры.</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Математическая сложность</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="stat-number">~10^120</div><p>Число Шеннона</p></div>
+                        <div class="stat-card"><div class="stat-number">~10^50</div><p>Возможных позиций</p></div>
+                        <div class="stat-card"><div class="stat-number">~10^15</div><p>Звёзд во Вселенной</p></div>
+                    </div>
+                    <p>Число Шеннона (Claude Shannon, 1950) - оценка нижней границы сложности шахмат, составляющая примерно 10^120 возможных партий. Это больше, чем количество атомов в наблюдаемой Вселенной.</p>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Шахматы и искусственный интеллект</h2>
+                    <ul>
+                        <li><strong>1948-1950:</strong> Алан Тьюринг пишет первый алгоритм игры в шахматы.</li>
+                        <li><strong>1997:</strong> Deep Blue побеждает Каспарова.</li>
+                        <li><strong>2017:</strong> AlphaZero осваивает шахматы за 4 часа самообучения.</li>
+                        <li><strong>2024:</strong> Stockfish 16 - рейтинг около 3600 Elo.</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Рейтинговая система Эло</h2>
+                    <p>Рейтинг Эло (Arpad Elo, 1960) - статистический метод оценки относительной силы игроков. Разница в 200 пунктов означает, что сильный игрок набирает около 76 процентов очков. Рейтинг гроссмейстера начинается от 2500, чемпион мира имеет 2800-2850.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        if (typeof updateAuthUI === 'function') updateAuthUI();
+    </script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - Шахматный клуб</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .profile-header {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .profile-avatar {
+            text-align: center;
+        }
+        .profile-avatar img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-gold);
+        }
+        .avatar-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            color: white;
+            border: 3px solid var(--accent-gold);
+        }
+        .profile-info {
+            flex: 1;
+        }
+        .profile-field {
+            margin-bottom: 15px;
+        }
+        .profile-field label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--accent-dark);
+        }
+        .profile-field input,
+        .profile-field textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+        .profile-field input:focus,
+        .profile-field textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .btn-save {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .btn-save:hover {
+            transform: translateY(-2px);
+        }
+        .profile-stats {
+            background: rgba(76,175,80,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background: var(--bg-card);
+            border-radius: 10px;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .password-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .password-section h3 {
+            margin-bottom: 15px;
+            color: var(--accent-dark);
+        }
+        .error-message {
+            background: #dc3545;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .success-message {
+            background: #28a745;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .avatar-input {
+            display: none;
+        }
+        .avatar-btn {
+            margin-top: 10px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .loading-spinner {
+            font-size: 32px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="favicon.svg" alt="Logo" width="50" height="50">
+            <h1>Шахматный клуб</h1>
+        </div>
+        <div class="header-right">
+            <div class="theme-switch">
+                <button id="theme-light" class="theme-btn">☀️</button>
+                <button id="theme-dark" class="theme-btn">🌙</button>
+            </div>
+            <div id="authWidget"></div>
+        </div>
+    </div>
+    
+    <div class="layout">
+        <div class="sidebar">
+            <h3>Основы</h3>
+            <a href="index.html" class="menu-btn">Главная</a>
+            <a href="page0.html" class="menu-btn">Что такое шахматы</a>
+            <a href="page1.html" class="menu-btn">Правила шахмат</a>
+            <h3>Тактики</h3>
+            <a href="page2.html" class="menu-btn">Вилка</a>
+            <a href="page3.html" class="menu-btn">Связка</a>
+            <a href="page4.html" class="menu-btn">Шпага</a>
+            <a href="page5.html" class="menu-btn">Рокировка</a>
+            <a href="page6.html" class="menu-btn">Проходная пешка</a>
+            <a href="page7.html" class="menu-btn">Цугцванг</a>
+            <a href="page8.html" class="menu-btn">Мат Легаля</a>
+            <a href="page9.html" class="menu-btn">Жертва ферзя</a>
+            <a href="page10.html" class="menu-btn">Эндшпиль</a>
+            <a href="page11.html" class="menu-btn">Отвлечение</a>
+            <a href="page12.html" class="menu-btn">Завлечение</a>
+            <a href="page13.html" class="menu-btn">Промежуточный ход</a>
+            <a href="page14.html" class="menu-btn">Ладейный эндшпиль</a>
+            <a href="page15.html" class="menu-btn">Мат двумя слонами</a>
+            <a href="page16.html" class="menu-btn">Мат слоном и конём</a>
+            <a href="page17.html" class="menu-btn">Вечный шах</a>
+            <a href="page18.html" class="menu-btn">Патовая ловушка</a>
+            <h3>Игра</h3>
+            <a href="game.html" class="menu-btn">Играть с ботом</a>
+            <a href="leaderboard.html" class="menu-btn">Таблица лидеров</a>
+            <a href="profile.html" class="menu-btn active">Профиль</a>
+            <a href="login.html" class="menu-btn">Вход</a>
+            <a href="register.html" class="menu-btn">Регистрация</a>
+        </div>
+        
+        <div class="main-content">
+            <div class="profile-container" id="profileContainer">
+                <!-- Контент будет загружен через JS -->
+                <div class="content-card">
+                    <div style="text-align:center;padding:40px;">
+                        <div class="loading-spinner">⏳</div>
+                        <p style="margin-top:10px;color:var(--text-secondary);">Загрузка профиля...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // ============================================================
+        // ПРОВЕРКА АВТОРИЗАЦИИ
+        // ============================================================
+        
+        (async function() {
+            console.log('🔍 Проверка авторизации...');
+            
+            // Восстанавливаем сессию
+            await restoreSession();
+            
+            console.log('📊 currentUser после restoreSession:', currentUser);
+            
+            if (!currentUser) {
+                console.log('❌ Пользователь не авторизован');
+                document.getElementById('profileContainer').innerHTML = `
+                    <div class="content-card">
+                        <div class="auth-message" style="text-align:center;padding:40px;">
+                            <h3 style="color:var(--accent-gold);">🔒 Доступ запрещён</h3>
+                            <p style="margin:15px 0;color:var(--text-secondary);">Для просмотра профиля необходимо войти в систему</p>
+                            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                                <a href="login.html" class="btn-save" style="text-decoration:none;">Войти</a>
+                                <a href="register.html" class="btn-save" style="text-decoration:none;background:var(--accent-gold);color:#1a3c1a;">Зарегистрироваться</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                if (typeof updateAuthUI === 'function') updateAuthUI();
+                return;
+            }
+            
+            console.log('✅ Пользователь авторизован:', currentUser.username);
+            
+            // Обновляем UI
+            if (typeof updateAuthUI === 'function') {
+                updateAuthUI();
+            }
+            
+            // Загружаем свежие данные профиля с сервера
+            await getProfile();
+            renderProfile();
+        })();
+        
+        function renderProfile() {
+            console.log('📝 Рендеринг профиля...');
+            const container = document.getElementById('profileContainer');
+            const user = currentUser;
+            const stats = user.stats || {};
+            
+            container.innerHTML = `
+                <div class="content-card">
+                    <h1>Личный кабинет</h1>
+                    <div id="profileMessage"></div>
+                    
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            ${user.avatar ? 
+                                `<img src="${user.avatar}" alt="Avatar" id="avatarImg">` :
+                                `<div class="avatar-placeholder">${escapeHtml(user.username.charAt(0).toUpperCase())}</div>`
+                            }
+                            <input type="file" id="avatarInput" class="avatar-input" accept="image/*">
+                            <button class="avatar-btn" onclick="document.getElementById('avatarInput').click()">Сменить аватар</button>
+                        </div>
+                        <div class="profile-info">
+                            <div class="profile-field">
+                                <label>Имя пользователя</label>
+                                <input type="text" id="username" value="${escapeHtml(user.username)}">
+                            </div>
+                            <div class="profile-field">
+                                <label>О себе</label>
+                                <textarea id="bio" rows="3">${escapeHtml(user.bio || '')}</textarea>
+                            </div>
+                            <button class="btn-save" onclick="updateProfileFromUI()">Сохранить</button>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <h3>Статистика</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">${stats.total_wins || 0}</div>
+                                <div class="stat-label">Всего побед</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${stats.total_points || 0}</div>
+                                <div class="stat-label">Очков</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${stats.easy_wins || 0}</div>
+                                <div class="stat-label">Легких побед</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${stats.medium_wins || 0}</div>
+                                <div class="stat-label">Средних побед</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${stats.hard_wins || 0}</div>
+                                <div class="stat-label">Сложных побед</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${stats.draws || 0}</div>
+                                <div class="stat-label">Ничьих</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${stats.losses || 0}</div>
+                                <div class="stat-label">Поражений</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${user.rating || 1200}</div>
+                                <div class="stat-label">Рейтинг</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="password-section">
+                        <h3>Смена пароля</h3>
+                        <div class="profile-field">
+                            <label>Старый пароль</label>
+                            <input type="password" id="oldPassword" placeholder="Введите старый пароль">
+                        </div>
+                        <div class="profile-field">
+                            <label>Новый пароль</label>
+                            <input type="password" id="newPassword" placeholder="Введите новый пароль">
+                        </div>
+                        <div class="profile-field">
+                            <label>Подтвердите пароль</label>
+                            <input type="password" id="confirmPassword" placeholder="Подтвердите новый пароль">
+                        </div>
+                        <button class="btn-save" onclick="changeUserPassword()">Сохранить пароль</button>
+                    </div>
+                    
+                    <div style="margin-top: 20px; text-align: center;">
+                        <button onclick="logoutAndRedirect()" class="btn-save" style="background:#dc3545;">Выйти</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+        
+        function showMessage(msg, type) {
+            const msgDiv = document.getElementById('profileMessage');
+            const className = type === 'error' ? 'error-message' : 'success-message';
+            msgDiv.innerHTML = `<div class="${className}">${msg}</div>`;
+            setTimeout(() => {
+                msgDiv.innerHTML = '';
+            }, 3000);
+        }
+        
+        // ============================================================
+        // ОБНОВЛЕНИЕ ПРОФИЛЯ
+        // ============================================================
+        
+        async function updateProfileFromUI() {
+            const newUsername = document.getElementById('username').value.trim();
+            const bio = document.getElementById('bio').value.trim();
+            
+            if (!newUsername) {
+                showMessage('Имя пользователя не может быть пустым', 'error');
+                return;
+            }
+            
+            try {
+                const result = await updateProfile({ username: newUsername, bio: bio });
+                if (result.success) {
+                    showMessage('Профиль обновлён успешно!', 'success');
+                    await getProfile();
+                    renderProfile();
+                } else {
+                    showMessage(result.message || 'Ошибка обновления профиля', 'error');
+                }
+            } catch (e) {
+                showMessage('Ошибка соединения с сервером', 'error');
+            }
+        }
+        
+        // ============================================================
+        // СМЕНА ПАРОЛЯ
+        // ============================================================
+        
+        async function changeUserPassword() {
+            const oldPassword = document.getElementById('oldPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!oldPassword || !newPassword) {
+                showMessage('Заполните все поля', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showMessage('Новый пароль должен содержать минимум 6 символов', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showMessage('Новые пароли не совпадают', 'error');
+                return;
+            }
+            
+            try {
+                const result = await changePassword(oldPassword, newPassword);
+                if (result.success) {
+                    showMessage('Пароль изменён успешно!', 'success');
+                    document.getElementById('oldPassword').value = '';
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                } else {
+                    showMessage(result.message || 'Ошибка смены пароля', 'error');
+                }
+            } catch (e) {
+                showMessage('Ошибка соединения с сервером', 'error');
+            }
+        }
+        
+        // ============================================================
+        // ВЫХОД
+        // ============================================================
+        
+        function logoutAndRedirect() {
+            if (typeof logout === 'function') {
+                logout();
+            }
+            window.location.href = 'index.html';
+        }
+        
+        // ============================================================
+        // ЗАГРУЗКА АВАТАРА
+        // ============================================================
+        
+        document.addEventListener('change', function(e) {
+            if (e.target && e.target.id === 'avatarInput') {
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.size > 2 * 1024 * 1024) {
+                        showMessage('Файл слишком большой. Максимум 2MB.', 'error');
+                        e.target.value = '';
+                        return;
+                    }
+                    if (!file.type.startsWith('image/')) {
+                        showMessage('Пожалуйста, выберите изображение.', 'error');
+                        e.target.value = '';
+                        return;
+                    }
+                    
+                    uploadAvatar(file).then(() => {
+                        showMessage('Аватар обновлён!', 'success');
+                        renderProfile();
+                    }).catch(err => {
+                        showMessage(err.message || 'Ошибка загрузки аватара', 'error');
+                    });
+                }
+            }
+        });
+        
+        // Обновляем UI при загрузке
+        if (typeof updateAuthUI === 'function') {
+            updateAuthUI();
+        }
+        
+        console.log('✅ Профиль загружен');
+    </script>
+</body>
+</html>

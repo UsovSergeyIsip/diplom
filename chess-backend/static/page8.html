@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мат Легаля - Тактика шахмат</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+        function checkContentAccess() {
+            if (typeof isAuthenticated !== 'undefined' && !isAuthenticated()) {
+                const videoContainers = document.querySelectorAll('.video-container');
+                videoContainers.forEach(container => {
+                    container.classList.add('auth-locked');
+                    container.style.position = 'relative';
+                    const message = document.createElement('div');
+                    message.className = 'auth-message';
+                    message.style.position = 'absolute';
+                    message.style.top = '50%';
+                    message.style.left = '50%';
+                    message.style.transform = 'translate(-50%, -50%)';
+                    message.style.zIndex = '10';
+                    message.style.background = 'rgba(0,0,0,0.9)';
+                    message.style.padding = '20px';
+                    message.style.borderRadius = '10px';
+                    message.style.textAlign = 'center';
+                    message.innerHTML = `
+                        <h3>🔒 Видео доступно только авторизованным</h3>
+                        <div style="margin-top:15px; display:flex; gap:10px; justify-content:center;">
+                            <a href="login.html" style="background:#4caf50; color:white; padding:8px 20px; border-radius:20px; text-decoration:none;">Войти</a>
+                            <a href="register.html" style="background:#ffd700; color:#1a3c1a; padding:8px 20px; border-radius:20px; text-decoration:none;">Регистрация</a>
+                        </div>
+                    `;
+                    container.appendChild(message);
+                });
+                const demoBoards = document.querySelectorAll('.demo-board');
+                demoBoards.forEach(board => {
+                    board.classList.add('auth-locked');
+                    board.style.position = 'relative';
+                });
+            }
+        }
+        document.addEventListener('DOMContentLoaded', checkContentAccess);
+    </script>
+    
+    <div class="header">
+        <div class="logo">
+            <img src="logo.svg" alt="Logo" width="50" height="50">
+            <h1>Шахматный клуб</h1>
+        </div>
+        <div class="header-right">
+            <div class="theme-switch">
+                <button id="theme-light" class="theme-btn">☀️</button>
+                <button id="theme-dark" class="theme-btn">🌙</button>
+            </div>
+            <div id="authWidget"></div>
+        </div>
+    </div>
+    
+    <div class="layout">
+        <div class="sidebar">
+            <h3>Основы</h3>
+            <a href="index.html" class="menu-btn">Главная</a>
+            <a href="page0.html" class="menu-btn">Что такое шахматы</a>
+            <a href="page1.html" class="menu-btn">Правила шахмат</a>
+            <h3>Тактики</h3>
+            <a href="page2.html" class="menu-btn">Вилка</a>
+            <a href="page3.html" class="menu-btn">Связка</a>
+            <a href="page4.html" class="menu-btn">Шпага</a>
+            <a href="page5.html" class="menu-btn">Рокировка</a>
+            <a href="page6.html" class="menu-btn">Проходная пешка</a>
+            <a href="page7.html" class="menu-btn">Цугцванг</a>
+            <a href="page8.html" class="menu-btn active">Мат Легаля</a>
+            <a href="page9.html" class="menu-btn">Жертва ферзя</a>
+            <a href="page10.html" class="menu-btn">Эндшпиль</a>
+            <a href="page11.html" class="menu-btn">Отвлечение</a>
+            <a href="page12.html" class="menu-btn">Завлечение</a>
+            <a href="page13.html" class="menu-btn">Промежуточный ход</a>
+            <a href="page14.html" class="menu-btn">Ладейный эндшпиль</a>
+            <a href="page15.html" class="menu-btn">Мат двумя слонами</a>
+            <a href="page16.html" class="menu-btn">Мат слоном и конём</a>
+            <a href="page17.html" class="menu-btn">Вечный шах</a>
+            <a href="page18.html" class="menu-btn">Патовая ловушка</a>
+            <h3>Игра</h3>
+            <a href="game.html" class="menu-btn">Играть с ботом</a>
+            <a href="leaderboard.html" class="menu-btn">Таблица лидеров</a>
+            <a href="profile.html" class="menu-btn">Профиль</a>
+            <a href="login.html" class="menu-btn">Вход</a>
+            <a href="register.html" class="menu-btn">Регистрация</a>
+        </div>
+        
+        <div class="main-content">
+            <div class="content-card">
+                <h1>Мат Легаля</h1>
+                
+                <div class="rule-section">
+                    <h2>Что такое мат Легаля?</h2>
+                    <p>Мат Легаля - это классическая комбинация, названная в честь французского шахматиста XVIII века Легаля. Это одна из самых известных ловушек в дебюте, демонстрирующая силу жертвы ферзя ради быстрого мата.</p>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Классическая схема</h2>
+                    <ol style="margin-left: 30px; line-height: 1.8;">
+                        <li>e4 e5</li>
+                        <li>Kf3 d6</li>
+                        <li>Сc4 Cg4</li>
+                        <li>Kc3 g6?</li>
+                        <li>Kxe5! Cxd1</li>
+                        <li>Сxf7+ Ke7</li>
+                        <li>Kd5#</li>
+                    </ol>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Суть комбинации</h2>
+                    <p>Идея в том, чтобы пожертвовать ферзя, чтобы потом объявить мат лёгкими фигурами. Конь жертвуется, забирая пешку. Если соперник забирает ферзя, то следует мат на f7. Если не забирает - вы просто выигрываете пешку с атакой.</p>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Как защититься от мата Легаля</h2>
+                    <ul>
+                        <li>Не развивайте слона на g4, пока не сделали рокировку</li>
+                        <li>Защитите поле f7 (например, ходом Kbd7 или Kf6)</li>
+                        <li>Будьте внимательны к угрозам коня на e5</li>
+                        <li>Своевременно рокируйтесь</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-section">
+                    <h2>Видеоурок</h2>
+                    <div class="video-container">
+                        <iframe src="https://vk.com/video_ext.php?oid=-65359084&id=171368733&hd=1" 
+                                width="100%" height="100%" 
+                                allow="autoplay; encrypted-media; fullscreen; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

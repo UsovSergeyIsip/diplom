@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра с ботом - Шахматы</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .game-wrapper { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+        .board-container { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        canvas { border: 3px solid var(--accent-dark); box-shadow: 0 10px 25px rgba(0,0,0,0.3); cursor: pointer; border-radius: 5px; background: #f0d9b5; display: block; }
+        .right-panel { width: 340px; display: flex; flex-direction: column; gap: 20px; }
+        .timer-panel { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); color: white; padding: 15px; border-radius: 10px; text-align: center; }
+        .timer-display { font-size: 2em; font-family: monospace; font-weight: bold; background: rgba(0,0,0,0.3); padding: 8px; border-radius: 8px; margin: 10px 0; }
+        .timer-select { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .timer-btn { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; transition: var(--transition); }
+        .timer-btn:hover { background: var(--accent-gold); color: #1a3c1a; }
+        .control-panel { background: var(--bg-card); border-radius: 10px; padding: 20px; box-shadow: var(--card-shadow); }
+        .control-group { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+        .control-group h4 { color: var(--accent-dark); margin-bottom: 10px; font-size: 15px; }
+        .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: var(--transition); font-size: 13px; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn.active { background: var(--accent-gold); color: #1a3c1a; }
+        .btn-danger { background: #dc3545; }
+        .btn-danger:hover { background: #c82333; }
+        .history-panel { background: var(--bg-card); border-radius: 10px; padding: 15px; max-height: 400px; overflow-y: auto; box-shadow: var(--card-shadow); }
+        .history-panel h4 { color: var(--accent-dark); margin-bottom: 10px; font-size: 16px; text-align: center; padding-bottom: 5px; border-bottom: 2px solid var(--accent-gold); }
+        .history-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+        .history-table th, .history-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        .history-table th { background: rgba(76,175,80,0.1); color: var(--accent-dark); }
+        .history-table tr:hover { background: rgba(76,175,80,0.05); }
+        .move-number { font-weight: bold; color: var(--accent); width: 35px; }
+        .captured-move { color: #0066cc; font-weight: bold; background: rgba(0,102,204,0.1); }
+        .status { font-size: 1em; font-weight: bold; background: var(--bg-card); padding: 10px 20px; border-radius: 8px; color: var(--text-primary); text-align: center; border: 2px solid var(--accent-gold); box-shadow: var(--card-shadow); }
+        #gameMessageBox {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+        }
+        #gameMessageBox .msg {
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease;
+        }
+        #gameMessageBox .msg-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #4caf50;
+        }
+        #gameMessageBox .msg-error {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #dc3545;
+        }
+        #gameMessageBox .msg-info {
+            background: #e3f2fd;
+            color: #0d47a1;
+            border-left: 4px solid #2196f3;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @media (max-width: 900px) {
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .main-content { margin-left: 0; padding: 20px; }
+            .layout { flex-direction: column; }
+            .game-wrapper { flex-direction: column; align-items: center; }
+            .right-panel { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="favicon.svg" alt="Logo" width="50" height="50">
+            <h1>Шахматный клуб</h1>
+        </div>
+        <div class="header-right">
+            <div class="theme-switch">
+                <button id="theme-light" class="theme-btn">☀️</button>
+                <button id="theme-dark" class="theme-btn">🌙</button>
+            </div>
+            <div id="authWidget"></div>
+        </div>
+    </div>
+    
+    <div class="layout">
+        <div class="sidebar">
+            <h3>Основы</h3>
+            <a href="index.html" class="menu-btn">Главная</a>
+            <a href="page0.html" class="menu-btn">Что такое шахматы</a>
+            <a href="page1.html" class="menu-btn">Правила шахмат</a>
+            <h3>Тактики</h3>
+            <a href="page2.html" class="menu-btn">Вилка</a>
+            <a href="page3.html" class="menu-btn">Связка</a>
+            <a href="page4.html" class="menu-btn">Шпага</a>
+            <a href="page5.html" class="menu-btn">Рокировка</a>
+            <a href="page6.html" class="menu-btn">Проходная пешка</a>
+            <a href="page7.html" class="menu-btn">Цугцванг</a>
+            <a href="page8.html" class="menu-btn">Мат Легаля</a>
+            <a href="page9.html" class="menu-btn">Жертва ферзя</a>
+            <a href="page10.html" class="menu-btn">Эндшпиль</a>
+            <a href="page11.html" class="menu-btn">Отвлечение</a>
+            <a href="page12.html" class="menu-btn">Завлечение</a>
+            <a href="page13.html" class="menu-btn">Промежуточный ход</a>
+            <a href="page14.html" class="menu-btn">Ладейный эндшпиль</a>
+            <a href="page15.html" class="menu-btn">Мат двумя слонами</a>
+            <a href="page16.html" class="menu-btn">Мат слоном и конём</a>
+            <a href="page17.html" class="menu-btn">Вечный шах</a>
+            <a href="page18.html" class="menu-btn">Патовая ловушка</a>
+            <h3>Игра</h3>
+            <a href="game.html" class="menu-btn active">Играть с ботом</a>
+            <a href="leaderboard.html" class="menu-btn">Таблица лидеров</a>
+            <a href="profile.html" class="menu-btn">Профиль</a>
+            <a href="login.html" class="menu-btn">Вход</a>
+            <a href="register.html" class="menu-btn">Регистрация</a>
+        </div>
+        
+        <div class="main-content">
+            <div class="content-card">
+                <h1>Игра с искусственным интеллектом</h1>
+                <div id="gameMessageBox"></div>
+                <div class="game-wrapper">
+                    <div class="board-container">
+                        <canvas id="chessCanvas" width="560" height="560"></canvas>
+                        <div class="status" id="status">Загрузка...</div>
+                    </div>
+                    <div class="right-panel">
+                        <div class="timer-panel">
+                            <h4>Таймер</h4>
+                            <div class="timer-display" id="timerDisplay">00:00</div>
+                            <div class="timer-select">
+                                <span class="timer-btn" data-time="60">1 мин</span>
+                                <span class="timer-btn" data-time="180">3 мин</span>
+                                <span class="timer-btn" data-time="300">5 мин</span>
+                                <span class="timer-btn" data-time="600">10 мин</span>
+                                <span class="timer-btn" data-time="0">Без</span>
+                            </div>
+                        </div>
+                        <div class="control-panel">
+                            <div class="control-group"><h4>Сторона</h4><div class="btn-group"><button id="whiteSideBtn" class="btn active">Белые</button><button id="blackSideBtn" class="btn">Чёрные</button></div></div>
+                            <div class="control-group"><h4>Сложность</h4><div class="btn-group"><button id="easyBtn" class="btn">Легкий</button><button id="mediumBtn" class="btn active">Средний</button><button id="hardBtn" class="btn">Сложный</button></div></div>
+                            <div class="control-group"><h4>Размер доски</h4><div class="btn-group"><button id="sizeSmall" class="btn">480px</button><button id="sizeMedium" class="btn active">560px</button><button id="sizeLarge" class="btn">640px</button></div></div>
+                            <div class="control-group"><h4>Действия</h4><div class="btn-group"><button id="undoBtn" class="btn" style="background:#ffc107;color:#333;">Отмена</button><button id="resetBtn" class="btn btn-danger">Новая игра</button></div></div>
+                        </div>
+                        <div class="history-panel"><h4>История ходов</h4><table class="history-table"><thead><tr><th>№</th><th>Белые</th><th>Чёрные</th></tr></thead><tbody id="historyBody"><tr><td colspan="3" style="text-align:center">Нет ходов</td></tr></tbody></table></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // ============================================================
+        // ГЛАВНАЯ ФУНКЦИЯ ЗАПУСКА
+        // ============================================================
+        
+        // Запускаем игру сразу после загрузки страницы
+        (async function() {
+            console.log('♟️ Загрузка игры...');
+            
+            // Восстанавливаем сессию через auth.js
+            await restoreSession();
+            
+            console.log('Текущий пользователь:', currentUser);
+            
+            if (!currentUser) {
+                console.log('❌ Пользователь не авторизован, перенаправление на login');
+                localStorage.setItem('redirect_after_login', 'game.html');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Пользователь авторизован — обновляем UI
+            if (typeof updateAuthUI === 'function') {
+                updateAuthUI();
+            }
+            
+            console.log('✅ Пользователь авторизован, запускаем игру');
+            
+            // === ИГРОВАЯ ЛОГИКА ===
+            initGame();
+        })();
+        
+        function initGame() {
+            console.log('🎮 Инициализация игры...');
+            
+            const canvas = document.getElementById('chessCanvas');
+            const ctx = canvas.getContext('2d');
+            let boardSize = 560;
+            let cellSize = 70;
+            let board = [];
+            let selectedRow = null, selectedCol = null;
+            let validMoves = [];
+            let currentPlayer = 'white';
+            let gameOver = false;
+            let difficulty = 'medium';
+            let playerSide = 'white';
+            let waitingForBot = false;
+            let moveHistory = [];
+            let moveList = [];
+            let moveNumber = 1;
+            let timerSeconds = 0;
+            let timerInterval = null;
+            let timerActive = false;
+            
+            // Оценка фигур
+            const pieceValue = { 'pawn': 10, 'knight': 32, 'bishop': 33, 'rook': 50, 'queen': 90, 'king': 900 };
+            
+            // Таблицы позиций
+            const pawnTable = [
+                0,  0,  0,  0,  0,  0,  0,  0,
+                5, 10, 10,-20,-20, 10, 10,  5,
+                2,  4,  8, 12, 12,  8,  4,  2,
+                0,  2,  4,  8,  8,  4,  2,  0,
+                0,  0,  2,  4,  4,  2,  0,  0,
+                0,  0,  0,  2,  2,  0,  0,  0,
+                0,  0,  0,  0,  0,  0,  0,  0,
+                0,  0,  0,  0,  0,  0,  0,  0
+            ];
+            
+            const knightTable = [
+                -50,-40,-30,-30,-30,-30,-40,-50,
+                -40,-20,  0,  5,  5,  0,-20,-40,
+                -30,  5, 10, 15, 15, 10,  5,-30,
+                -30,  0, 15, 20, 20, 15,  0,-30,
+                -30,  5, 15, 20, 20, 15,  5,-30,
+                -30,  0, 10, 15, 15, 10,  0,-30,
+                -40,-20,  0,  0,  0,  0,-20,-40,
+                -50,-40,-30,-30,-30,-30,-40,-50
+            ];
+            
+            const bishopTable = [
+                -20,-10,-10,-10,-10,-10,-10,-20,
+                -10,  5,  0,  0,  0,  0,  5,-10,
+                -10, 10, 10, 10, 10, 10, 10,-10,
+                -10,  0, 10, 10, 10, 10,  0,-10,
+                -10,  5,  5, 10, 10,  5,  5,-10,
+                -10,  0,  5, 10, 10,  5,  0,-10,
+                -10,  0,  0,  0,  0,  0,  0,-10,
+                -20,-10,-10,-10,-10,-10,-10,-20
+            ];
+            
+            const rookTable = [
+                0,  0,  0,  5,  5,  0,  0,  0,
+                -5,  0,  0,  0,  0,  0,  0, -5,
+                -5,  0,  0,  0,  0,  0,  0, -5,
+                -5,  0,  0,  0,  0,  0,  0, -5,
+                -5,  0,  0,  0,  0,  0,  0, -5,
+                -5,  0,  0,  0,  0,  0,  0, -5,
+                5, 10, 10, 10, 10, 10, 10,  5,
+                0,  0,  0,  0,  0,  0,  0,  0
+            ];
+            
+            const queenTable = [
+                -20,-10,-10, -5, -5,-10,-10,-20,
+                -10,  0,  5,  5,  5,  5,  0,-10,
+                -10,  5,  5,  5,  5,  5,  5,-10,
+                -5,  0,  5,  5,  5,  5,  0, -5,
+                0,  0,  5,  5,  5,  5,  0, -5,
+                -10,  5,  5,  5,  5,  5,  5,-10,
+                -10,  0,  5,  0,  0,  0,  0,-10,
+                -20,-10,-10, -5, -5,-10,-10,-20
+            ];
+            
+            const kingTable = [
+                20, 30, 10,  0,  0, 10, 30, 20,
+                20, 20,  0,  0,  0,  0, 20, 20,
+                -10,-20,-20,-20,-20,-20,-20,-10,
+                -20,-30,-30,-40,-40,-30,-30,-20,
+                -30,-40,-40,-50,-50,-40,-40,-30,
+                -30,-40,-40,-50,-50,-40,-40,-30,
+                -30,-40,-40,-50,-50,-40,-40,-30,
+                -30,-40,-40,-50,-50,-40,-40,-30
+            ];
+            
+            const pieceTables = {
+                'pawn': pawnTable,
+                'knight': knightTable,
+                'bishop': bishopTable,
+                'rook': rookTable,
+                'queen': queenTable,
+                'king': kingTable
+            };
+            
+            const pieceLetters = { 'king': 'K', 'queen': 'Q', 'rook': 'R', 'bishop': 'B', 'knight': 'N', 'pawn': '' };
+            const whiteSymbols = { 'king': '♔', 'queen': '♕', 'rook': '♖', 'bishop': '♗', 'knight': '♘', 'pawn': '♙' };
+            const blackSymbols = { 'king': '♚', 'queen': '♛', 'rook': '♜', 'bishop': '♝', 'knight': '♞', 'pawn': '♟' };
+            
+            function toAlgebraic(row, col) { const files = ['a','b','c','d','e','f','g','h']; const ranks = ['8','7','6','5','4','3','2','1']; return files[col] + ranks[row]; }
+            
+            function initBoard() { 
+                board = Array(8).fill().map(() => Array(8).fill(null)); 
+                for (let i = 0; i < 8; i++) { 
+                    board[1][i] = { type: 'pawn', color: 'black' }; 
+                    board[6][i] = { type: 'pawn', color: 'white' }; 
+                } 
+                const pieces = ['rook','knight','bishop','queen','king','bishop','knight','rook']; 
+                for (let i = 0; i < 8; i++) { 
+                    board[0][i] = { type: pieces[i], color: 'black' }; 
+                    board[7][i] = { type: pieces[i], color: 'white' }; 
+                } 
+            }
+            
+            function drawBoard() { 
+                for (let row = 0; row < 8; row++) { 
+                    for (let col = 0; col < 8; col++) { 
+                        const isLight = (row + col) % 2 === 0; 
+                        ctx.fillStyle = isLight ? '#f0d9b5' : '#b58863'; 
+                        ctx.fillRect(col * cellSize, row * cellSize, cellSize, cellSize); 
+                        if (selectedRow === row && selectedCol === col) { 
+                            ctx.fillStyle = 'rgba(0,255,0,0.5)'; 
+                            ctx.fillRect(col * cellSize, row * cellSize, cellSize, cellSize); 
+                        } 
+                        for (const move of validMoves) { 
+                            if (move.row === row && move.col === col) { 
+                                ctx.fillStyle = move.isCapture ? 'rgba(255,0,0,0.5)' : 'rgba(0,255,0,0.4)'; 
+                                ctx.fillRect(col * cellSize, row * cellSize, cellSize, cellSize); 
+                            } 
+                        } 
+                        const piece = board[row][col]; 
+                        if (piece) { 
+                            const symbol = piece.color === 'white' ? whiteSymbols[piece.type] : blackSymbols[piece.type]; 
+                            ctx.font = `bold ${cellSize * 0.58}px 'Segoe UI', 'Arial'`; 
+                            ctx.fillStyle = piece.color === 'white' ? '#ffffff' : '#222222'; 
+                            ctx.shadowBlur = 3; 
+                            ctx.fillText(symbol, col * cellSize + cellSize * 0.25, row * cellSize + cellSize * 0.78); 
+                            ctx.shadowBlur = 0; 
+                        } 
+                    } 
+                } 
+                ctx.font = `bold ${cellSize * 0.22}px 'Segoe UI', 'Arial'`; 
+                ctx.shadowBlur = 0; 
+                for (let i = 0; i < 8; i++) { 
+                    const rank = (8 - i).toString(); 
+                    const file = String.fromCharCode(97 + i); 
+                    const isLeftCellLight = (i + 0) % 2 === 0; 
+                    ctx.fillStyle = isLeftCellLight ? '#2c3e50' : '#f0d9b5'; 
+                    ctx.fillText(rank, 5, i * cellSize + cellSize * 0.28); 
+                    const isRightCellLight = (i + 7) % 2 === 0; 
+                    ctx.fillStyle = isRightCellLight ? '#2c3e50' : '#f0d9b5'; 
+                    ctx.fillText(rank, boardSize - 18, i * cellSize + cellSize * 0.28); 
+                    const isBottomCellLight = (7 + i) % 2 === 0; 
+                    ctx.fillStyle = isBottomCellLight ? '#2c3e50' : '#f0d9b5'; 
+                    ctx.fillText(file, i * cellSize + cellSize * 0.38, boardSize - 6); 
+                    const isTopCellLight = (0 + i) % 2 === 0; 
+                    ctx.fillStyle = isTopCellLight ? '#2c3e50' : '#f0d9b5'; 
+                    ctx.fillText(file, i * cellSize + cellSize * 0.38, 16); 
+                } 
+            }
+            
+            function resizeBoard(newSize) { 
+                boardSize = newSize; 
+                cellSize = boardSize / 8; 
+                canvas.width = boardSize; 
+                canvas.height = boardSize; 
+                drawBoard(); 
+            }
+            
+            function getValidMovesForPiece(row, col, boardState) { 
+                const piece = boardState[row][col]; 
+                if (!piece) return []; 
+                const moves = []; 
+                for (let tr = 0; tr < 8; tr++) { 
+                    for (let tc = 0; tc < 8; tc++) { 
+                        if (isValidMove(piece, row, col, tr, tc, boardState)) { 
+                            const testBoard = copyBoard(boardState); 
+                            testBoard[tr][tc] = { ...piece }; 
+                            testBoard[row][col] = null; 
+                            if (!isKingInCheck(testBoard, piece.color)) { 
+                                moves.push({ row: tr, col: tc, isCapture: boardState[tr][tc] !== null }); 
+                            } 
+                        } 
+                    } 
+                } 
+                return moves; 
+            }
+            
+            function addMoveToHistory(piece, toRow, toCol, capturedPiece) { 
+                const moveNotation = toAlgebraic(toRow, toCol); 
+                const pieceLetter = pieceLetters[piece.type]; 
+                const captureSymbol = capturedPiece ? 'x' : ''; 
+                const fullMove = pieceLetter + captureSymbol + moveNotation; 
+                const pieceSymbol = piece.color === 'white' ? whiteSymbols[piece.type] : blackSymbols[piece.type]; 
+                const moveData = { move: fullMove, pieceSymbol: pieceSymbol, captured: !!capturedPiece }; 
+                if (piece.color === 'white') { 
+                    const lastMove = moveList[moveList.length - 1]; 
+                    if (lastMove && !lastMove.black) { 
+                        lastMove.black = moveData; 
+                    } else { 
+                        moveList.push({ number: moveNumber++, white: moveData, black: null }); 
+                    } 
+                } else { 
+                    const lastMove = moveList[moveList.length - 1]; 
+                    if (lastMove && !lastMove.black) { 
+                        lastMove.black = moveData; 
+                    } else { 
+                        moveList.push({ number: moveNumber++, white: null, black: moveData }); 
+                    } 
+                } 
+                updateHistoryDisplay(); 
+            }
+            
+            function updateHistoryDisplay() { 
+                const tbody = document.getElementById('historyBody'); 
+                if (moveList.length === 0) { 
+                    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center">Нет ходов</td></tr>'; 
+                    return; 
+                } 
+                tbody.innerHTML = moveList.map(m => { 
+                    let whiteCell = m.white ? `<span style="font-size:1.1em">${m.white.pieceSymbol}</span> ${m.white.move}` : '-'; 
+                    let blackCell = m.black ? `<span style="font-size:1.1em">${m.black.pieceSymbol}</span> ${m.black.move}` : '-'; 
+                    if (m.white && m.white.captured) whiteCell = `<span class="captured-move">${whiteCell}</span>`; 
+                    if (m.black && m.black.captured) blackCell = `<span class="captured-move">${blackCell}</span>`; 
+                    return `<tr><td class="move-number">${m.number}</td><td>${whiteCell}</td><td>${blackCell}</td></tr>`; 
+                }).join(''); 
+            }
+            
+            function saveState() { 
+                moveHistory.push({ 
+                    board: copyBoard(board), 
+                    currentPlayer: currentPlayer, 
+                    moveList: JSON.parse(JSON.stringify(moveList)), 
+                    moveNumber: moveNumber, 
+                    gameOver: gameOver 
+                }); 
+                if (moveHistory.length > 50) moveHistory.shift(); 
+            }
+            
+            function copyBoard(boardState) { 
+                return boardState.map(row => row.map(cell => cell ? { ...cell } : null)); 
+            }
+            
+            function restoreState(state) { 
+                board = state.board.map(row => row.map(cell => cell ? { ...cell } : null)); 
+                currentPlayer = state.currentPlayer; 
+                moveList = state.moveList; 
+                moveNumber = state.moveNumber; 
+                gameOver = state.gameOver; 
+                selectedRow = null; 
+                selectedCol = null; 
+                validMoves = []; 
+                drawBoard(); 
+                updateHistoryDisplay(); 
+                if (currentPlayer === playerSide) { 
+                    document.getElementById('status').innerHTML = playerSide === 'white' ? 'Ход белых (вы)' : 'Ход чёрных (вы)'; 
+                    if (!gameOver && timerSeconds > 0) { 
+                        stopTimer(); 
+                        startTimer(); 
+                    } 
+                } else if (!gameOver) { 
+                    document.getElementById('status').innerHTML = 'Ход бота...'; 
+                } 
+                if (gameOver) stopTimer(); 
+            }
+            
+            function undoMove() { 
+                if (gameOver) return; 
+                if (moveHistory.length === 0) return; 
+                
+                const lastState = moveHistory.pop();
+                restoreState(lastState);
+                
+                const botColor = playerSide === 'white' ? 'black' : 'white';
+                if (currentPlayer === botColor && moveHistory.length > 0) {
+                    const anotherState = moveHistory.pop();
+                    restoreState(anotherState);
+                }
+                
+                selectedRow = null;
+                selectedCol = null;
+                validMoves = [];
+                drawBoard();
+                
+                if (!gameOver) {
+                    currentPlayer = playerSide;
+                    document.getElementById('status').innerHTML = playerSide === 'white' ? 'Ход белых (вы)' : 'Ход чёрных (вы)';
+                }
+                
+                stopTimer();
+                if (!gameOver && timerSeconds > 0) {
+                    startTimer();
+                }
+            }
+            
+            function stopTimer() { 
+                if (timerInterval) { 
+                    clearInterval(timerInterval); 
+                    timerInterval = null; 
+                } 
+                timerActive = false; 
+            }
+            
+            function startTimer() { 
+                if (gameOver) return; 
+                if (timerSeconds <= 0) return; 
+                stopTimer(); 
+                timerActive = true; 
+                updateTimerDisplay(); 
+                timerInterval = setInterval(() => { 
+                    if (!timerActive || gameOver) return; 
+                    if (currentPlayer !== playerSide) return; 
+                    if (timerSeconds <= 0) { 
+                        stopTimer(); 
+                        gameOver = true; 
+                        const winner = currentPlayer === 'white' ? 'Чёрные' : 'Белые'; 
+                        document.getElementById('status').innerHTML = `Время вышло! ${winner} победили!`; 
+                        drawBoard(); 
+                        saveGameResult('loss');
+                    } else { 
+                        timerSeconds--; 
+                        updateTimerDisplay(); 
+                    } 
+                }, 1000); 
+            }
+            
+            function updateTimerDisplay() { 
+                const minutes = Math.floor(timerSeconds / 60); 
+                const seconds = timerSeconds % 60; 
+                document.getElementById('timerDisplay').innerHTML = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`; 
+            }
+            
+            function setTimer(seconds) { 
+                timerSeconds = seconds; 
+                updateTimerDisplay(); 
+                if (!gameOver && currentPlayer === playerSide && timerSeconds > 0) { 
+                    stopTimer(); 
+                    startTimer(); 
+                } 
+            }
+            
+            function isValidMove(piece, fromRow, fromCol, toRow, toCol, boardState) { 
+                const target = boardState[toRow][toCol]; 
+                if (target && target.color === piece.color) return false; 
+                const deltaRow = toRow - fromRow, deltaCol = toCol - fromCol; 
+                const absDeltaRow = Math.abs(deltaRow), absDeltaCol = Math.abs(deltaCol); 
+                switch (piece.type) { 
+                    case 'pawn': 
+                        const dir = piece.color === 'white' ? -1 : 1; 
+                        const startRow = piece.color === 'white' ? 6 : 1; 
+                        if (deltaCol === 0 && deltaRow === dir && !target) return true; 
+                        if (deltaCol === 0 && deltaRow === 2 * dir && fromRow === startRow && !target && !boardState[fromRow + dir][fromCol]) return true; 
+                        if (absDeltaCol === 1 && deltaRow === dir && target && target.color !== piece.color) return true; 
+                        return false; 
+                    case 'knight': 
+                        return (absDeltaRow === 2 && absDeltaCol === 1) || (absDeltaRow === 1 && absDeltaCol === 2); 
+                    case 'bishop': 
+                        return absDeltaRow === absDeltaCol && isClearLine(fromRow, fromCol, toRow, toCol, boardState); 
+                    case 'rook': 
+                        return (deltaRow === 0 || deltaCol === 0) && isClearLine(fromRow, fromCol, toRow, toCol, boardState); 
+                    case 'queen': 
+                        return (deltaRow === 0 || deltaCol === 0 || absDeltaRow === absDeltaCol) && isClearLine(fromRow, fromCol, toRow, toCol, boardState); 
+                    case 'king': 
+                        return absDeltaRow <= 1 && absDeltaCol <= 1; 
+                    default: 
+                        return false; 
+                } 
+            }
+            
+            function isClearLine(fromRow, fromCol, toRow, toCol, boardState) { 
+                if (fromRow === toRow) { 
+                    let step = toCol > fromCol ? 1 : -1; 
+                    for (let c = fromCol + step; c !== toCol; c += step) 
+                        if (boardState[fromRow][c]) return false; 
+                } else if (fromCol === toCol) { 
+                    let step = toRow > fromRow ? 1 : -1; 
+                    for (let r = fromRow + step; r !== toRow; r += step) 
+                        if (boardState[r][fromCol]) return false; 
+                } else { 
+                    let rowStep = toRow > fromRow ? 1 : -1, colStep = toCol > fromCol ? 1 : -1; 
+                    let r = fromRow + rowStep, c = fromCol + colStep; 
+                    while (r !== toRow && c !== toCol) { 
+                        if (boardState[r][c]) return false; 
+                        r += rowStep; 
+                        c += colStep; 
+                    } 
+                } 
+                return true; 
+            }
+            
+            function isKingInCheck(boardState, color) { 
+                let kingPos = null; 
+                for (let r = 0; r < 8; r++) 
+                    for (let c = 0; c < 8; c++) { 
+                        const p = boardState[r][c]; 
+                        if (p && p.type === 'king' && p.color === color) 
+                            kingPos = { row: r, col: c }; 
+                    } 
+                if (!kingPos) return false; 
+                for (let r = 0; r < 8; r++) 
+                    for (let c = 0; c < 8; c++) { 
+                        const piece = boardState[r][c]; 
+                        if (piece && piece.color !== color && isValidMove(piece, r, c, kingPos.row, kingPos.col, boardState)) 
+                            return true; 
+                    } 
+                return false; 
+            }
+            
+            function makeMove(fromRow, fromCol, toRow, toCol, boardState, recordHistory = true) { 
+                const piece = boardState[fromRow][fromCol]; 
+                if (!piece) return false; 
+                if (!isValidMove(piece, fromRow, fromCol, toRow, toCol, boardState)) return false; 
+                if (recordHistory) saveState(); 
+                const capturedPiece = boardState[toRow][toCol]; 
+                const newBoard = copyBoard(boardState); 
+                newBoard[toRow][toCol] = { ...piece }; 
+                newBoard[fromRow][fromCol] = null; 
+                if (piece.type === 'pawn' && (toRow === 0 || toRow === 7)) { 
+                    newBoard[toRow][toCol] = { type: 'queen', color: piece.color }; 
+                } 
+                if (isKingInCheck(newBoard, piece.color)) return false; 
+                for (let i = 0; i < 8; i++) 
+                    for (let j = 0; j < 8; j++) 
+                        board[i][j] = newBoard[i][j]; 
+                if (recordHistory) { 
+                    addMoveToHistory(piece, toRow, toCol, capturedPiece); 
+                } 
+                return true; 
+            }
+            
+            function getAllMoves(boardState, color) { 
+                const moves = []; 
+                for (let r = 0; r < 8; r++) 
+                    for (let c = 0; c < 8; c++) { 
+                        const piece = boardState[r][c]; 
+                        if (piece && piece.color === color) { 
+                            for (let tr = 0; tr < 8; tr++) 
+                                for (let tc = 0; tc < 8; tc++) { 
+                                    if (isValidMove(piece, r, c, tr, tc, boardState)) { 
+                                        const testBoard = copyBoard(boardState); 
+                                        testBoard[tr][tc] = { ...piece }; 
+                                        testBoard[r][c] = null; 
+                                        if (!isKingInCheck(testBoard, color)) { 
+                                            moves.push({ from: { row: r, col: c }, to: { row: tr, col: tc } }); 
+                                        } 
+                                    } 
+                                } 
+                        } 
+                    } 
+                return moves; 
+            }
+            
+            function evaluatePosition(boardState) {
+                let totalScore = 0;
+                for (let row = 0; row < 8; row++) {
+                    for (let col = 0; col < 8; col++) {
+                        const piece = boardState[row][col];
+                        if (piece) {
+                            let value = pieceValue[piece.type];
+                            const table = pieceTables[piece.type];
+                            const index = row * 8 + col;
+                            let positionBonus = table ? table[index] : 0;
+                            
+                            if (piece.color === 'white') {
+                                totalScore += value + positionBonus;
+                            } else {
+                                totalScore -= (value + positionBonus);
+                            }
+                        }
+                    }
+                }
+                return totalScore;
+            }
+            
+            function minimax(boardState, depth, isMaximizing, alpha, beta) {
+                if (depth === 0) {
+                    return evaluatePosition(boardState);
+                }
+                
+                const color = isMaximizing ? 'white' : 'black';
+                const moves = getAllMoves(boardState, color);
+                
+                if (moves.length === 0) {
+                    if (isKingInCheck(boardState, color)) {
+                        return isMaximizing ? -10000 : 10000;
+                    }
+                    return 0;
+                }
+                
+                if (isMaximizing) {
+                    let maxEval = -Infinity;
+                    for (const move of moves) {
+                        const testBoard = copyBoard(boardState);
+                        const piece = testBoard[move.from.row][move.from.col];
+                        testBoard[move.to.row][move.to.col] = piece;
+                        testBoard[move.from.row][move.from.col] = null;
+                        const eval = minimax(testBoard, depth - 1, false, alpha, beta);
+                        maxEval = Math.max(maxEval, eval);
+                        alpha = Math.max(alpha, eval);
+                        if (beta <= alpha) break;
+                    }
+                    return maxEval;
+                } else {
+                    let minEval = Infinity;
+                    for (const move of moves) {
+                        const testBoard = copyBoard(boardState);
+                        const piece = testBoard[move.from.row][move.from.col];
+                        testBoard[move.to.row][move.to.col] = piece;
+                        testBoard[move.from.row][move.from.col] = null;
+                        const eval = minimax(testBoard, depth - 1, true, alpha, beta);
+                        minEval = Math.min(minEval, eval);
+                        beta = Math.min(beta, eval);
+                        if (beta <= alpha) break;
+                    }
+                    return minEval;
+                }
+            }
+            
+            function botMove() { 
+                if (gameOver || waitingForBot) return; 
+                const botColor = playerSide === 'white' ? 'black' : 'white'; 
+                if (currentPlayer !== botColor) return; 
+                waitingForBot = true; 
+                setTimeout(() => { 
+                    const moves = getAllMoves(board, botColor); 
+                    if (moves.length === 0) { 
+                        if (isKingInCheck(board, botColor)) { 
+                            const winner = botColor === 'black' ? 'Белые' : 'Чёрные'; 
+                            document.getElementById('status').innerHTML = `Мат! ${winner} победили!`; 
+                            gameOver = true; 
+                            stopTimer(); 
+                            saveGameResult('win');
+                        } else { 
+                            document.getElementById('status').innerHTML = 'Пат! Ничья!'; 
+                            gameOver = true; 
+                            stopTimer(); 
+                            saveGameResult('draw');
+                        } 
+                        waitingForBot = false; 
+                        return; 
+                    } 
+                    
+                    let selectedMove;
+                    
+                    if (difficulty === 'easy') { 
+                        selectedMove = moves[Math.floor(Math.random() * moves.length)]; 
+                    } else if (difficulty === 'medium') { 
+                        let bestScore = -1, bestMoves = []; 
+                        for (const move of moves) { 
+                            const target = board[move.to.row][move.to.col]; 
+                            let score = target ? pieceValue[target.type] : 0; 
+                            if (score > bestScore) { 
+                                bestScore = score; 
+                                bestMoves = [move]; 
+                            } else if (score === bestScore) { 
+                                bestMoves.push(move); 
+                            } 
+                        } 
+                        if (bestMoves.length > 0 && Math.random() < 0.3) {
+                            selectedMove = moves[Math.floor(Math.random() * moves.length)];
+                        } else {
+                            selectedMove = bestMoves.length ? bestMoves[Math.floor(Math.random() * bestMoves.length)] : moves[0];
+                        }
+                    } else { 
+                        let bestEval = botColor === 'white' ? -Infinity : Infinity;
+                        let bestMove = moves[0];
+                        
+                        for (const move of moves) {
+                            const testBoard = copyBoard(board);
+                            const piece = testBoard[move.from.row][move.from.col];
+                            testBoard[move.to.row][move.to.col] = piece;
+                            testBoard[move.from.row][move.from.col] = null;
+                            
+                            let eval;
+                            if (botColor === 'white') {
+                                eval = minimax(testBoard, 2, false, -Infinity, Infinity);
+                                if (eval > bestEval) {
+                                    bestEval = eval;
+                                    bestMove = move;
+                                }
+                            } else {
+                                eval = minimax(testBoard, 2, true, -Infinity, Infinity);
+                                if (eval < bestEval) {
+                                    bestEval = eval;
+                                    bestMove = move;
+                                }
+                            }
+                        }
+                        selectedMove = bestMove;
+                    } 
+                    
+                    makeMove(selectedMove.from.row, selectedMove.from.col, selectedMove.to.row, selectedMove.to.col, board, true); 
+                    drawBoard(); 
+                    currentPlayer = botColor === 'black' ? 'white' : 'black'; 
+                    if (currentPlayer === playerSide) { 
+                        document.getElementById('status').innerHTML = playerSide === 'white' ? 'Ход белых (вы)' : 'Ход чёрных (вы)'; 
+                        stopTimer(); 
+                        startTimer(); 
+                    } else { 
+                        document.getElementById('status').innerHTML = 'Ход бота...'; 
+                    } 
+                    const movesLeft = getAllMoves(board, currentPlayer); 
+                    if (movesLeft.length === 0) { 
+                        if (isKingInCheck(board, currentPlayer)) { 
+                            const winner = currentPlayer === 'white' ? 'Чёрные' : 'Белые'; 
+                            document.getElementById('status').innerHTML = `Мат! ${winner} победили!`; 
+                            gameOver = true; 
+                            stopTimer(); 
+                            if (currentPlayer === playerSide) {
+                                saveGameResult('loss');
+                            } else {
+                                saveGameResult('win');
+                            }
+                        } else { 
+                            document.getElementById('status').innerHTML = 'Пат! Ничья!'; 
+                            gameOver = true; 
+                            stopTimer(); 
+                            saveGameResult('draw');
+                        } 
+                    } 
+                    waitingForBot = false; 
+                    if (!gameOver && currentPlayer !== playerSide) { 
+                        botMove(); 
+                    } 
+                }, 100); 
+            }
+            
+            canvas.addEventListener('click', (e) => { 
+                if (gameOver || waitingForBot) return; 
+                if (currentPlayer !== playerSide) return; 
+                const rect = canvas.getBoundingClientRect(); 
+                const scaleX = canvas.width / rect.width; 
+                const scaleY = canvas.height / rect.height; 
+                const x = (e.clientX - rect.left) * scaleX; 
+                const y = (e.clientY - rect.top) * scaleY; 
+                const col = Math.floor(x / cellSize); 
+                const row = Math.floor(y / cellSize); 
+                if (row < 0 || row >= 8 || col < 0 || col >= 8) return; 
+                if (selectedRow === null) { 
+                    const piece = board[row][col]; 
+                    if (piece && piece.color === playerSide) { 
+                        selectedRow = row; 
+                        selectedCol = col; 
+                        validMoves = getValidMovesForPiece(row, col, board); 
+                        drawBoard(); 
+                    } 
+                } else { 
+                    const isValid = validMoves.some(m => m.row === row && m.col === col); 
+                    if (isValid) { 
+                        if (makeMove(selectedRow, selectedCol, row, col, board, true)) { 
+                            drawBoard(); 
+                            selectedRow = null; 
+                            validMoves = []; 
+                            currentPlayer = playerSide === 'white' ? 'black' : 'white'; 
+                            document.getElementById('status').innerHTML = 'Ход бота...'; 
+                            stopTimer(); 
+                            const movesLeft = getAllMoves(board, currentPlayer); 
+                            if (movesLeft.length === 0) { 
+                                if (isKingInCheck(board, currentPlayer)) { 
+                                    const winner = currentPlayer === 'white' ? 'Чёрные' : 'Белые'; 
+                                    document.getElementById('status').innerHTML = `Мат! ${winner} победили!`; 
+                                    gameOver = true; 
+                                    if (currentPlayer === playerSide) {
+                                        saveGameResult('loss');
+                                    } else {
+                                        saveGameResult('win');
+                                    }
+                                    return; 
+                                } else { 
+                                    document.getElementById('status').innerHTML = 'Пат! Ничья!'; 
+                                    gameOver = true; 
+                                    saveGameResult('draw');
+                                    return; 
+                                } 
+                            } 
+                            botMove(); 
+                        } else { 
+                            selectedRow = null; 
+                            validMoves = []; 
+                            drawBoard(); 
+                        } 
+                    } else { 
+                        selectedRow = null; 
+                        validMoves = []; 
+                        drawBoard(); 
+                    } 
+                } 
+            });
+            
+            function resetGame() { 
+                stopTimer(); 
+                initBoard(); 
+                selectedRow = null; 
+                validMoves = []; 
+                gameOver = false; 
+                waitingForBot = false; 
+                moveHistory = []; 
+                moveList = []; 
+                moveNumber = 1; 
+                currentPlayer = playerSide; 
+                updateHistoryDisplay(); 
+                drawBoard(); 
+                if (playerSide === 'white') { 
+                    document.getElementById('status').innerHTML = 'Ход белых (вы)'; 
+                    if (timerSeconds > 0) startTimer(); 
+                } else { 
+                    document.getElementById('status').innerHTML = 'Ход чёрных (вы)'; 
+                    if (timerSeconds > 0) startTimer(); 
+                    setTimeout(() => { botMove(); }, 200); 
+                } 
+            }
+            
+            function setPlayerSide(side) { 
+                playerSide = side; 
+                resetGame(); 
+                document.getElementById('whiteSideBtn').classList.remove('active'); 
+                document.getElementById('blackSideBtn').classList.remove('active'); 
+                document.getElementById(side === 'white' ? 'whiteSideBtn' : 'blackSideBtn').classList.add('active'); 
+            }
+            
+            document.getElementById('easyBtn').onclick = () => { 
+                difficulty = 'easy'; 
+                document.querySelectorAll('#easyBtn,#mediumBtn,#hardBtn').forEach(b => b.classList.remove('active')); 
+                document.getElementById('easyBtn').classList.add('active'); 
+                resetGame(); 
+            };
+            document.getElementById('mediumBtn').onclick = () => { 
+                difficulty = 'medium'; 
+                document.querySelectorAll('#easyBtn,#mediumBtn,#hardBtn').forEach(b => b.classList.remove('active')); 
+                document.getElementById('mediumBtn').classList.add('active'); 
+                resetGame(); 
+            };
+            document.getElementById('hardBtn').onclick = () => { 
+                difficulty = 'hard'; 
+                document.querySelectorAll('#easyBtn,#mediumBtn,#hardBtn').forEach(b => b.classList.remove('active')); 
+                document.getElementById('hardBtn').classList.add('active'); 
+                resetGame(); 
+            };
+            document.getElementById('resetBtn').onclick = () => resetGame();
+            document.getElementById('undoBtn').onclick = () => undoMove();
+            document.getElementById('whiteSideBtn').onclick = () => setPlayerSide('white');
+            document.getElementById('blackSideBtn').onclick = () => setPlayerSide('black');
+            document.getElementById('sizeSmall').onclick = () => { resizeBoard(480); };
+            document.getElementById('sizeMedium').onclick = () => { resizeBoard(560); };
+            document.getElementById('sizeLarge').onclick = () => { resizeBoard(640); };
+            document.querySelectorAll('.timer-btn').forEach(btn => { 
+                btn.onclick = () => { setTimer(parseInt(btn.dataset.time)); }; 
+            });
+            
+            async function saveGameResult(result) {
+                const token = localStorage.getItem('access_token');
+                if (!token) {
+                    showGameMessage('Сначала войдите в систему', 'error');
+                    return;
+                }
+                
+                try {
+                    const response = await fetch('/api/game/result', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            token: token,
+                            result: result,
+                            difficulty: difficulty
+                        })
+                    });
+                    const data = await response.json();
+                    
+                    if (data.error) {
+                        showGameMessage(data.error, 'error');
+                        return;
+                    }
+                    
+                    const statusMsg = result === 'win' ? 'Победа! 🎉' : result === 'draw' ? 'Ничья 🤝' : 'Поражение 💪';
+                    const ratingText = data.rating_change ? ` (Рейтинг: ${data.rating_change > 0 ? '+' : ''}${data.rating_change})` : '';
+                    showGameMessage(`Результат сохранён! ${statusMsg}${ratingText}`, 'success');
+                    
+                    if (data.new_rating) {
+                        const user = JSON.parse(localStorage.getItem('chess_current_user') || '{}');
+                        user.rating = data.new_rating;
+                        localStorage.setItem('chess_current_user', JSON.stringify(user));
+                    }
+                } catch (e) {
+                    showGameMessage('Ошибка соединения с сервером', 'error');
+                }
+            }
+            
+            function showGameMessage(text, type = 'success') {
+                const messageBox = document.getElementById('gameMessageBox');
+                const div = document.createElement('div');
+                div.className = `msg msg-${type}`;
+                div.textContent = text;
+                messageBox.appendChild(div);
+                
+                setTimeout(() => {
+                    div.style.opacity = '0';
+                    div.style.transition = 'opacity 0.3s';
+                    setTimeout(() => div.remove(), 300);
+                }, 4000);
+            }
+            
+            // ============================================================
+            // ИНИЦИАЛИЗАЦИЯ
+            // ============================================================
+            
+            console.log('🔄 Создание доски...');
+            initBoard(); 
+            resizeBoard(560); 
+            drawBoard();
+            setTimer(0);
+            document.getElementById('status').innerHTML = playerSide === 'white' ? 'Ход белых (вы)' : 'Ход чёрных (вы)';
+            
+            console.log('♟️ Шахматный клуб (игра) загружен!');
+            console.log('Пользователь:', currentUser?.username);
+        }
+    </script>
+</body>
+</html>
